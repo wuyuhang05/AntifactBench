@@ -1,0 +1,58 @@
+# Optional lightweight GPT-fallback config. Use this only for API smoke tests or
+# environments where the required local visual experts are unavailable.
+runtime:
+  require_visual_experts: false
+
+groundingdino:
+  enabled: false
+  model_id: IDEA-Research/grounding-dino-base
+  device: cuda
+  box_threshold: 0.35
+  text_threshold: 0.25
+
+sam3:
+  enabled: false
+  repo_path: ""
+  checkpoint_path: ""
+  device: cuda
+  confidence_threshold: 0.5
+  max_masks_per_seed: 1
+  load_from_hf: false
+
+depth_anything_v3:
+  enabled: false
+  repo_path: ""
+  model_id: depth-anything/DA3-GIANT-1.1
+  device: cuda
+  nearer_is_smaller: true
+  process_res: 504
+
+text_exact:
+  enabled: true
+  model_path: gpt_vision
+  device: cuda
+  max_new_tokens: 512
+
+stage2_tool_limits:
+  grounder_max_regions: 2
+  segmenter_max_regions: 2
+  crop_vlm_max_crops: 2
+  geometry_max_regions: 4
+  depth_max_regions: 4
+
+stage2_controller_budgets:
+  max_planner_turns: 8
+  max_steps: 4
+  max_grounder_calls: 0
+  max_segment_calls: 0
+  max_crop_calls: 2
+  max_geometry_calls: 1
+  max_depth_calls: 0
+  max_text_calls: 1
+  max_target_seconds: 180
+
+benchmark_runtime:
+  gpu_ids: []
+  workers_per_gpu: 1
+  max_row_seconds: 900
+  kill_grace_seconds: 5

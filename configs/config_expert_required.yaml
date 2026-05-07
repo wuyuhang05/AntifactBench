@@ -1,0 +1,59 @@
+# Default AutoEval visual-expert config. This file intentionally requires all
+# local visual experts. Replace placeholder paths with real local paths before
+# running the agentic evaluator.
+runtime:
+  require_visual_experts: true
+
+groundingdino:
+  enabled: true
+  model_id: IDEA-Research/grounding-dino-base
+  device: cuda
+  box_threshold: 0.35
+  text_threshold: 0.25
+
+sam3:
+  enabled: true
+  repo_path: /path/to/sam3
+  checkpoint_path: /path/to/sam3.pt
+  device: cuda
+  confidence_threshold: 0.5
+  max_masks_per_seed: 10
+  load_from_hf: false
+
+depth_anything_v3:
+  enabled: true
+  repo_path: /path/to/depth-anything-3
+  model_id: depth-anything/DA3-GIANT-1.1
+  device: cuda
+  nearer_is_smaller: true
+  process_res: 504
+
+text_exact:
+  enabled: true
+  model_path: zai-org/GLM-OCR
+  device: cuda
+  max_new_tokens: 512
+
+stage2_tool_limits:
+  grounder_max_regions: 10
+  segmenter_max_regions: 10
+  crop_vlm_max_crops: 10
+  geometry_max_regions: 10
+  depth_max_regions: 10
+
+stage2_controller_budgets:
+  max_planner_turns: 20
+  max_steps: 10
+  max_grounder_calls: 10
+  max_segment_calls: 10
+  max_crop_calls: 10
+  max_geometry_calls: 10
+  max_depth_calls: 10
+  max_text_calls: 4
+  max_target_seconds: 1200
+
+benchmark_runtime:
+  gpu_ids: [0]
+  workers_per_gpu: 1
+  max_row_seconds: 1800
+  kill_grace_seconds: 5

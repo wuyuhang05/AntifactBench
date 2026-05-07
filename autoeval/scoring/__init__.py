@@ -1,0 +1,2 @@
+"""Aggregation and report formatting."""
+

@@ -1,0 +1,5 @@
+[project]
+name = "antifactbench"
+version = "0.1.0"
+description = "Minimal code release for AntifactBench synthetic-mined data construction and agentic evaluation."
+requires-python = ">=3.10"
